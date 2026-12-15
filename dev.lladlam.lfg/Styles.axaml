@@ -22,11 +22,11 @@
                         <GradientStop Color="#E2DCE7FA" Offset="0.73"/>
                         <GradientStop Color="#E9F5F8FF" Offset="1"/>
                     </LinearGradientBrush>
-                    <LinearGradientBrush x:Key="LiquidGlassHighlightBrush" StartPoint="0%,0%" EndPoint="100%,100%">
-                        <GradientStop Color="#D9FFFFFF" Offset="0"/>
-                        <GradientStop Color="#45FFFFFF" Offset="0.21"/>
-                        <GradientStop Color="#00FFFFFF" Offset="0.62"/>
-                    </LinearGradientBrush>
+                    <RadialGradientBrush x:Key="LiquidGlassHighlightBrush" Center="13%,0%" GradientOrigin="9%,0%" RadiusX="43%" RadiusY="56%">
+                        <GradientStop Color="#F2FFFFFF" Offset="0"/>
+                        <GradientStop Color="#7DFFFFFF" Offset="0.38"/>
+                        <GradientStop Color="#00FFFFFF" Offset="1"/>
+                    </RadialGradientBrush>
                     <LinearGradientBrush x:Key="LiquidGlassBorderBrush" StartPoint="0%,0%" EndPoint="100%,100%">
                         <GradientStop Color="#BFFFFFFF" Offset="0"/>
                         <GradientStop Color="#66446A9E" Offset="0.45"/>
@@ -36,7 +36,7 @@
                         <GradientStop Color="#28FFFFFF" Offset="0"/>
                         <GradientStop Color="#08FFFFFF" Offset="1"/>
                     </LinearGradientBrush>
-                    <BoxShadows x:Key="LiquidGlassSurfaceBevel">0 1 2 0 #66FFFFFF inset, 0 -1 3 0 #384A6A98 inset</BoxShadows>
+                    <BoxShadows x:Key="LiquidGlassSurfaceBevel">0 1 2 0 #93FFFFFF inset, 0 -2 4 0 #545675A0 inset</BoxShadows>
                     <BoxShadows x:Key="LiquidGlassMaskBevel">0 1 3 0 #80FFFFFF inset, 0 -1 4 0 #465878AE inset</BoxShadows>
                 </ResourceDictionary>
                 <ResourceDictionary x:Key="Dark">
@@ -46,11 +46,11 @@
                         <GradientStop Color="#E7182439" Offset="0.74"/>
                         <GradientStop Color="#EC212D43" Offset="1"/>
                     </LinearGradientBrush>
-                    <LinearGradientBrush x:Key="LiquidGlassHighlightBrush" StartPoint="0%,0%" EndPoint="100%,100%">
-                        <GradientStop Color="#5AFFFFFF" Offset="0"/>
-                        <GradientStop Color="#19CDE5FF" Offset="0.21"/>
-                        <GradientStop Color="#00FFFFFF" Offset="0.64"/>
-                    </LinearGradientBrush>
+                    <RadialGradientBrush x:Key="LiquidGlassHighlightBrush" Center="13%,0%" GradientOrigin="9%,0%" RadiusX="43%" RadiusY="56%">
+                        <GradientStop Color="#80E8F6FF" Offset="0"/>
+                        <GradientStop Color="#35BDDFFF" Offset="0.38"/>
+                        <GradientStop Color="#00FFFFFF" Offset="1"/>
+                    </RadialGradientBrush>
                     <LinearGradientBrush x:Key="LiquidGlassBorderBrush" StartPoint="0%,0%" EndPoint="100%,100%">
                         <GradientStop Color="#9BDAEDFF" Offset="0"/>
                         <GradientStop Color="#5296B7E6" Offset="0.45"/>
@@ -60,7 +60,7 @@
                         <GradientStop Color="#38DCEEFF" Offset="0"/>
                         <GradientStop Color="#09FFFFFF" Offset="1"/>
                     </LinearGradientBrush>
-                    <BoxShadows x:Key="LiquidGlassSurfaceBevel">0 1 2 0 #50D3E8FF inset, 0 -1 3 0 #66060E1B inset</BoxShadows>
+                    <BoxShadows x:Key="LiquidGlassSurfaceBevel">0 1 2 0 #75C7E5FF inset, 0 -2 4 0 #87050C18 inset</BoxShadows>
                     <BoxShadows x:Key="LiquidGlassMaskBevel">0 1 3 0 #72CFE6FF inset, 0 -1 4 0 #80050D1A inset</BoxShadows>
                 </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
@@ -77,6 +77,16 @@
     </Style>
     <Style Selector="controls|MainWindowLine Border[(ci|MainWindowStylesAssist.IsCustomBackgroundColorEnabled)=True].line-background">
         <Setter Property="Background" Value="{Binding $self.(ci:MainWindowStylesAssist.BackgroundColor), Converter={StaticResource ColorToColorPickerBrushConverter}}"/>
+        <Setter Property="Opacity" Value="{Binding $self.(ci:MainWindowStylesAssist.BackgroundOpacity), Mode=OneWay}"/>
+    </Style>
+
+    <Style Selector="Border.lfg-specular">
+        <Setter Property="Background" Value="{DynamicResource LiquidGlassHighlightBrush}"/>
+        <Setter Property="CornerRadius" Value="{Binding $self.(ci:MainWindowStylesAssist.CornerRadius), Converter={StaticResource SizeDoubleToCornerRadiusConverter}, ConverterParameter=1.0}"/>
+        <Setter Property="IsHitTestVisible" Value="False"/>
+        <Setter Property="ClipToBounds" Value="True"/>
+    </Style>
+    <Style Selector="Border[(ci|MainWindowStylesAssist.IsCustomBackgroundColorEnabled)=True].lfg-specular">
         <Setter Property="Opacity" Value="{Binding $self.(ci:MainWindowStylesAssist.BackgroundOpacity), Mode=OneWay}"/>
     </Style>
 
@@ -112,13 +122,10 @@
 
                     <Border x:Name="GlassHighlightOverlay"
                             IsVisible="{Binding !$self.(ci:MainWindowStylesAssist.IsIslandSeperated)}"
-                            IsHitTestVisible="False"
-                            Background="{DynamicResource LiquidGlassHighlightBrush}"
-                            CornerRadius="{Binding $self.(ci:MainWindowStylesAssist.CornerRadius), Converter={StaticResource SizeDoubleToCornerRadiusConverter}, ConverterParameter=1.0}"
+                            Classes="lfg-specular"
                             Height="{DynamicResource IslandContainerHeight}"
                             Width="{Binding BackgroundWidth, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}"
-                            ClipToBounds="True"
-                            Opacity="0.7"/>
+                            />
 
                     <Grid x:Name="ContentClipBorder" Classes="clip-host">
                         <Panel Classes="animated-resize" ClipToBounds="False">
@@ -230,13 +237,10 @@
                             Width="{Binding BackgroundWidth, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}"
                             Height="{DynamicResource IslandContainerHeight}" />
                     <Border IsVisible="{Binding !$self.(ci:MainWindowStylesAssist.IsIslandSeperated)}"
-                            IsHitTestVisible="False"
-                            Background="{DynamicResource LiquidGlassHighlightBrush}"
-                            CornerRadius="{Binding $self.(ci:MainWindowStylesAssist.CornerRadius), Converter={StaticResource SizeDoubleToCornerRadiusConverter}, ConverterParameter=1.0}"
+                            Classes="lfg-specular"
                             Height="{DynamicResource IslandContainerHeight}"
                             Width="{Binding BackgroundWidth, Mode=OneWay, RelativeSource={RelativeSource FindAncestor, AncestorType=controls:MainWindowLine}}"
-                            ClipToBounds="True"
-                            Opacity="0.7"/>
+                            />
                     <Grid x:Name="ContentClipBorder" Classes="clip-host">
                         <Panel Classes="animated-resize" ClipToBounds="False">
                             <Grid x:Name="PART_GridWrapper" ClipToBounds="False"
@@ -271,6 +275,7 @@
                 <DataTemplate>
                     <Panel Margin="-2 0">
                         <Border Classes="line-background"/>
+                        <Border Classes="lfg-specular"/>
                         <Border ClipToBounds="True"
                                 MinWidth="40"
                                 CornerRadius="{Binding $self.(ci:MainWindowStylesAssist.CornerRadius), Converter={StaticResource SizeDoubleToCornerRadiusConverter}, ConverterParameter=1.0}">
@@ -487,3 +492,4 @@
         </Style>
     </Style>
 </Styles>
+
